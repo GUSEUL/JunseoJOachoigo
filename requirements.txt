@@ -1,0 +1,45 @@
+# CD-CFD Pipeline Requirements
+# 1D/2D Euler finite-volume solver: LLF, HLLE, HLLC, CD-CFD oracle/stub.
+# Used by: cdcfd_pipeline.py, cdcfd_pipeline_jax.py, run_cdcfd_*.py, *.ipynb
+
+# =============================================================================
+# REQUIRED (core pipeline and plotting)
+# =============================================================================
+numpy>=1.20.0
+matplotlib>=3.3.0
+
+# =============================================================================
+# REQUIRED FOR JAX PIPELINE (cdcfd_pipeline_jax.py, run_cdcfd_pipeline_jax_notebook.ipynb)
+# =============================================================================
+jax>=0.4.0
+jaxlib>=0.4.0
+
+# =============================================================================
+# REQUIRED FOR JUPYTER NOTEBOOKS (*.ipynb)
+# =============================================================================
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# =============================================================================
+# OPTIONAL: GPU with CuPy (run_cdcfd_pipeline_cupy_notebook.ipynb)
+# Install one matching your CUDA version; omit for CPU-only.
+# =============================================================================
+# cupy-cuda11x>=10.0.0
+cupy-cuda12x>=12.0.0
+
+chex
+optax
+
+# =============================================================================
+# INSTALL
+# =============================================================================
+# Core + JAX + notebooks (CPU):
+#   pip install -r requirements.txt
+#
+# JAX with GPU (replace jax jaxlib above with):
+#   pip install "jax[cuda12]"   # CUDA 12
+#   pip install "jax[cuda11]"   # CUDA 11
+#
+# With CuPy for GPU notebook:
+#   pip install cupy-cuda12x    # or cupy-cuda11x
+# =============================================================================
